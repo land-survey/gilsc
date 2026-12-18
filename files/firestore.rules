@@ -1,0 +1,37 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Keep your own admin UID in the list below.
+    function isAdmin() {
+      return request.auth != null && request.auth.uid in ["7lR9wVMeqGUhLkBlJbAcDBKmJfq1"];
+    }
+    function isEmp() {
+      return request.auth != null && exists(/databases/$(database)/documents/users/$(request.auth.uid));
+    }
+    function myUser() {
+      return get(/databases/$(database)/documents/users/$(request.auth.uid)).data;
+    }
+    function isActive() {
+      return get(/databases/$(database)/documents/employees/$(myUser().empId)).data.get('active', true) != false;
+    }
+
+    // An employee can read only: their own login record, own profile, own attendance, and the rules text.
+    match /users/{uid} {
+      allow read: if request.auth != null && request.auth.uid == uid;
+    }
+    match /employees/{id} {
+      allow read: if isEmp() && isActive() && id == myUser().empId;
+    }
+    match /attendance/{docId} {
+      allow read: if isEmp() && isActive() && docId.split('_')[0] == myUser().empId;
+    }
+    match /settings/{s} {
+      allow read: if isEmp() && isActive();
+    }
+
+    // Admin can do everything. Nobody else can write anything.
+    match /{document=**} {
+      allow read, write: if isAdmin();
+    }
+  }
+}

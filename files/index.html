@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>GILSC Attendance</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#1f5c46">
+<link rel="icon" type="image/png" sizes="32x32" href="icon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<style>
+:root{--bg:#f3f1ec;--card:#fff;--ink:#1d2b24;--mut:#66726b;--line:#d9d6cc;--acc:#1f5c46;
+--P:#cfe8d8;--Pt:#14532d;--A:#f6d0cc;--At:#8a1c12;--L:#fbe7b5;--Lt:#7a4b00;--PL:#e2d6f3;--PLt:#4a2a7a;--CL:#d3e2f6;--CLt:#17407a;--sun:#ece9df;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root{--bg:#141a17;--card:#1c2420;--ink:#e8efe9;--mut:#93a39a;--line:#33403a;--acc:#6fcf9f;
+--P:#1f4733;--Pt:#a8e6c3;--A:#5a2622;--At:#ffb4ab;--L:#56410f;--Lt:#ffd98a;--PL:#3a2c57;--PLt:#d9c6ff;--CL:#223b5e;--CLt:#b5d2ff;--sun:#222b26}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.5}
+header{padding:14px 16px;background:var(--acc);color:#fff;display:flex;justify-content:space-between;align-items:center;gap:8px}
+@media(prefers-color-scheme:dark){header{color:#0d1a13}}
+header h1{margin:0;font-size:1.15rem}header small{display:block;opacity:.9}
+main{max-width:1200px;margin:0 auto;padding:14px}
+.box{max-width:340px;margin:40px auto;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px}
+.box h2{margin:0 0 12px}
+input,select,button{font:inherit;padding:9px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}
+.box input{width:100%;margin-bottom:10px}
+button{cursor:pointer}button.pri{background:var(--acc);color:var(--card);border-color:var(--acc)}
+.err{color:var(--At);font-size:.85rem;min-height:1.2em}
+.tabs,.bar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px;align-items:flex-end}
+.tabs button.on{background:var(--acc);color:var(--card);border-color:var(--acc)}
+label{font-size:.8rem;color:var(--mut);display:flex;flex-direction:column;gap:2px}
+.legend{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 12px;font-size:.85rem}
+.tag{padding:2px 10px;border-radius:99px}
+.P{background:var(--P);color:var(--Pt)}.A{background:var(--A);color:var(--At)}.L{background:var(--L);color:var(--Lt)}.PL{background:var(--PL);color:var(--PLt)}.CL{background:var(--CL);color:var(--CLt)}
+.wrap{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+table{border-collapse:collapse;width:max-content;min-width:100%}
+th,td{border:1px solid var(--line);text-align:center;padding:0;font-size:.8rem}
+th{background:var(--sun);padding:6px 4px;min-width:34px}
+th.no,td.no{position:sticky;left:0;min-width:52px;padding:6px;z-index:2;background:var(--card);font-weight:600}
+th.nm,td.nm{position:sticky;left:52px;min-width:120px;text-align:left;padding:6px 8px;z-index:1;background:var(--card);font-weight:600}
+th.no,th.nm{background:var(--sun)}
+td.c{height:36px;min-width:34px;font-weight:700;font-size:.72rem;cursor:pointer}
+td.sun{background:var(--sun)}td.t{min-width:44px;padding:0 4px;font-weight:600}td.tot{background:var(--sun);font-weight:700}
+#stbl td{padding:6px 8px;min-width:48px}#stbl td.l{text-align:left;font-weight:600}#stbl tr.tt td{background:var(--sun);font-weight:700}
+.wrap.editing{outline:3px solid var(--acc);outline-offset:2px}
+#tbl:not(.edit) td.c{cursor:default}
+button:disabled{opacity:.5;cursor:not-allowed}
+.note{font-size:.8rem;color:var(--mut);margin:10px 0}
+.log{margin-top:16px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px}
+.log h2{font-size:1rem;margin:0 0 6px}.log ul{margin:0;padding-left:18px}.log li{font-size:.85rem}
+.brand{display:flex;align-items:center;gap:10px}.logo{width:44px;height:44px;border-radius:10px;flex:none;background:#fff}
+.biglogo{display:block;width:140px;height:140px;margin:0 auto 12px;border-radius:26px}
+.lb{padding:9px 14px;border-radius:8px;background:var(--acc);color:var(--card);text-decoration:none;font-weight:600}
+.rules{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;white-space:pre-wrap;line-height:1.7;margin-bottom:16px}
+textarea{width:100%;font:inherit;padding:9px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}
+#radmin label{margin-top:10px}
+</style>
+</head>
+<body>
+<div id="login"><div class="box"><img class="biglogo" src="icon-192.png" alt="GILSC Attendance logo"><h2 style="text-align:center">GILSC Attendance</h2>
+<input id="em" type="text" placeholder="Emp No. (admin: email)" autocomplete="username" autocapitalize="none">
+<input id="pw" type="password" placeholder="Password / Code" autocomplete="current-password">
+<button class="pri" id="go">Sign in</button><p class="err" id="err"></p></div></div>
+<div id="app" style="display:none">
+<header><div class="brand"><img class="logo" src="icon-192.png" alt="GILSC logo"><h1>GILSC Land Survey<small>Attendance Register</small></h1></div><button id="out">Sign out</button></header>
+<main>
+<div class="tabs"><button id="t1" class="on">Daily register</button><button id="t2">Employee summary</button><button id="t3">Employees</button><button id="t4">Company rules</button><a id="leaveBtn" class="lb" href="#" target="_blank" rel="noopener" style="display:none">Apply for leave</a></div>
+<p class="err" id="eerr"></p>
+<div id="v1"><div class="bar"><label>Month<input type="month" id="mon" value="2026-12"></label>
+<button id="edit">Edit mode: OFF</button><button id="lock">Lock month</button><span class="tag" id="lst"></span></div>
+<div class="legend" id="legend"></div><div class="wrap"><table id="tbl"></table></div>
+<p class="note" id="enote">Press Edit mode first, then tap a cell to cycle: blank, P, A, L, PL, CL, blank. Lock the month when it is complete. Counted days = all days in the month except A.</p>
+<div class="log"><h2>Change log (who, when, what)</h2><ul id="log"></ul></div></div>
+<div id="v2" style="display:none"><div class="bar"><label>Employee<select id="semp"></select></label></div>
+<div class="wrap"><table id="stbl"></table></div>
+<p class="note">Year taken from the month selected in Daily register. Leave = L + PL + CL.</p></div>
+<div id="v3" style="display:none"><div class="bar">
+<label>Emp No.<input id="ne" placeholder="001" size="6"></label><label>Name<input id="nn" placeholder="Full name"></label>
+<button class="pri" id="add">Add / update employee</button></div><p class="err" id="err2"></p><p id="codebox" style="font-weight:700;word-break:break-all"></p>
+<div class="wrap"><table id="etbl"></table></div></div>
+<div id="v4" style="display:none">
+<div class="tabs" id="lg"><button data-l="en" class="on">English</button><button data-l="gu">ગુજરાતી</button><button data-l="hi">हिन्दी</button></div>
+<div class="rules" id="rtxt"></div>
+<div id="radmin"><h3>Edit company rules (admin only)</h3>
+<label>English<textarea id="re" rows="7"></textarea></label>
+<label>ગુજરાતી<textarea id="rg" rows="7"></textarea></label>
+<label>हिन्दी<textarea id="rh" rows="7"></textarea></label>
+<p><button class="pri" id="rsave">Save rules</button></p><p class="err" id="rerr"></p></div>
+</div>
+</main></div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+import { getAuth, signInWithEmailAndPassword, createUserWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+import { getFirestore, collection, doc, getDoc, setDoc, addDoc, deleteField, onSnapshot, query, orderBy, limit, serverTimestamp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyAqOgXSv1NRMCC3VRxs9FnR-nBY6RB9mOc",
+  authDomain: "gilsc-attendance.firebaseapp.com",
+  projectId: "gilsc-attendance",
+  storageBucket: "gilsc-attendance.firebasestorage.app",
+  messagingSenderId: "33201480707",
+  appId: "1:33201480707:web:9f003fa54b36b18f71da36",
+  measurementId: "G-Z25N33GSBK"
+};
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app), db = getFirestore(app);
+
+const $ = i => document.getElementById(i);
+const ST = ["","P","A","L","PL","CL"], FULL = {P:"Present",A:"Absent",L:"Leave",PL:"Paid Leave",CL:"Casual Leave"};
+const MN = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+let emps = [], data = {}, logs = [], unsubs = [], locks = {}, editOn = false;
+let rules = {}, lang = "en", curEmp = null, ySub = [], yCur = null;
+$("legend").innerHTML = ["P","A","L","PL","CL"].map(k => `<span class="tag ${k}">${k} = ${FULL[k]}</span>`).join("") + '<span class="tag" style="background:var(--sun)">Sunday shaded</span>';
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const p2 = n => ("0" + n).slice(-2);
+const EMP_DOMAIN = "@gilsc-attendance.web.app";
+const LEAVE_APP_URL = ""; // <-- paste your existing leave app link here
+const second = initializeApp(firebaseConfig, "second");
+const logc = t => addDoc(collection(db, "changes"), { by: auth.currentUser.email, at: serverTimestamp(), text: auth.currentUser.email + ": " + t });
+const genCode = () => { const cs = "ABCDEFGHJKMNPQRSTUVWXYZ23456789", a = new Uint32Array(8); crypto.getRandomValues(a); return [...a].map(x => cs[x % cs.length]).join(""); };
+if (LEAVE_APP_URL) $("leaveBtn").href = LEAVE_APP_URL; else $("leaveBtn").onclick = e => { e.preventDefault(); alert("The leave app link has not been set yet."); };
+
+$("go").onclick = async () => {
+  $("err").textContent = "";
+  try { let em = $("em").value.trim(); if (!em.includes("@")) em = em.toLowerCase() + EMP_DOMAIN; await signInWithEmailAndPassword(auth, em, $("pw").value); }
+  catch (e) { $("err").textContent = "Sign-in failed. Check email and password."; }
+};
+$("out").onclick = () => signOut(auth);
+
+onAuthStateChanged(auth, async user => {
+  unsubs.forEach(u => u()); unsubs = [];
+  $("login").style.display = user ? "none" : "";
+  $("app").style.display = user ? "" : "none";
+  if (!user) { emps = []; data = {}; logs = []; locks = {}; editOn = false; curEmp = null; yCur = null; return; }
+  let myId = null;
+  try { const u = await getDoc(doc(db, "users", user.uid)); if (u.exists()) myId = u.data().empId; } catch (e) {}
+  setRole(myId);
+  unsubs.push(onSnapshot(doc(db, "settings", "rules"), s => { rules = s.exists() ? s.data() : {}; renderRules(); }, () => {}));
+  if (myId) { startEmployee(myId); return; }
+  const onErr = () => { $("err2").textContent = "No permission to read data. This account is not set as admin in the Firestore rules."; };
+  unsubs.push(onSnapshot(query(collection(db, "employees"), orderBy("id")), s => { emps = s.docs.map(d => d.data()); renderAll(); }, onErr));
+  unsubs.push(onSnapshot(collection(db, "attendance"), s => {
+    data = {};
+    s.docs.forEach(d => { const e = d.id.split("_")[0], m = d.data().d || {}; for (const k in m) data[e + "|" + k] = m[k]; });
+    renderAll();
+  }, onErr));
+  unsubs.push(onSnapshot(collection(db, "locks"), s => { locks = {}; s.docs.forEach(d => { locks[d.id] = !!d.data().locked; }); renderAll(); }, onErr));
+  unsubs.push(onSnapshot(query(collection(db, "changes"), orderBy("at", "desc"), limit(8)), s => { logs = s.docs.map(d => d.data()); renderLog(); }, onErr));
+});
+
+function ctl() {
+  const m = $("mon").value || "2026-12", lk = !!locks[m];
+  if (lk) editOn = false;
+  $("edit").textContent = editOn ? "Edit mode: ON (tap to finish)" : "Edit mode: OFF";
+  $("edit").className = editOn ? "pri" : "";
+  $("edit").disabled = lk;
+  $("lock").textContent = lk ? "Unlock month" : "Lock month";
+  $("lst").textContent = lk ? "Locked" : "Open";
+  $("lst").className = "tag " + (lk ? "A" : "P");
+  $("tbl").classList.toggle("edit", editOn);
+  $("tbl").parentElement.classList.toggle("editing", editOn);
+}
+function render() {
+  ctl();
+  const m = $("mon").value || "2026-12", [y, mo] = m.split("-").map(Number), n = new Date(y, mo, 0).getDate();
+  let h = '<tr><th class="no">Emp No.</th><th class="nm">Name</th>';
+  for (let d = 1; d <= n; d++) h += `<th>${d}</th>`;
+  h += "<th>P</th><th>A</th><th>L</th><th>PL</th><th>CL</th><th>Counted days</th></tr>";
+  emps.forEach(e => {
+    const c = {P:0,A:0,L:0,PL:0,CL:0};
+    h += `<tr><td class="no">${esc(e.id)}</td><td class="nm">${esc(e.name)}</td>`;
+    for (let d = 1; d <= n; d++) {
+      const date = `${m}-${p2(d)}`, v = data[e.id + "|" + date] || "", sun = new Date(y, mo - 1, d).getDay() === 0;
+      if (v) c[v]++;
+      h += `<td class="c${sun ? " sun" : ""}${v ? " " + v : ""}" data-e="${esc(e.id)}" data-d="${date}">${v}</td>`;
+    }
+    h += `<td class="t">${c.P}</td><td class="t">${c.A}</td><td class="t">${c.L}</td><td class="t">${c.PL}</td><td class="t">${c.CL}</td><td class="t tot">${n - c.A}</td></tr>`;
+  });
+  $("tbl").innerHTML = emps.length ? h : "<tr><td style='padding:14px'>No employees yet. Add them in the Employees tab.</td></tr>";
+}
+function renderLog() {
+  $("log").innerHTML = logs.length ? logs.map(x => `<li>${esc(x.text)}${x.at ? " (" + x.at.toDate().toLocaleString("en-IN", {dateStyle:"medium", timeStyle:"short"}) + ")" : ""}</li>`).join("") : "<li>No changes yet.</li>";
+}
+function renderSum() {
+  const y = +($("mon").value || "2026-12").split("-")[0], sel = $("semp"), cur = sel.value;
+  sel.innerHTML = emps.map(e => `<option value="${esc(e.id)}">${esc(e.id)} ${esc(e.name)}</option>`).join("");
+  if (emps.some(e => e.id === cur)) sel.value = cur;
+  const e = emps.find(x => x.id === sel.value); if (!e) { $("stbl").innerHTML = ""; return; }
+  const T = {days:0,P:0,A:0,L:0,PL:0,CL:0,lv:0,cd:0};
+  let h = "<tr><th>Month</th><th>Days</th><th>P</th><th>A</th><th>L</th><th>PL</th><th>CL</th><th>Total leave</th><th>Counted days</th></tr>";
+  for (let mo = 1; mo <= 12; mo++) {
+    const n = new Date(y, mo, 0).getDate(), c = {P:0,A:0,L:0,PL:0,CL:0};
+    for (let d = 1; d <= n; d++) { const v = data[`${e.id}|${y}-${p2(mo)}-${p2(d)}`]; if (v) c[v]++; }
+    const lv = c.L + c.PL + c.CL, cd = n - c.A;
+    T.days += n; T.P += c.P; T.A += c.A; T.L += c.L; T.PL += c.PL; T.CL += c.CL; T.lv += lv; T.cd += cd;
+    h += `<tr><td class="l">${MN[mo-1]}</td><td>${n}</td><td>${c.P}</td><td>${c.A}</td><td>${c.L}</td><td>${c.PL}</td><td>${c.CL}</td><td>${lv}</td><td>${cd}</td></tr>`;
+  }
+  h += `<tr class="tt"><td class="l">Year ${y}</td><td>${T.days}</td><td>${T.P}</td><td>${T.A}</td><td>${T.L}</td><td>${T.PL}</td><td>${T.CL}</td><td>${T.lv}</td><td>${T.cd}</td></tr>`;
+  $("stbl").innerHTML = h;
+}
+function renderEmps() {
+  const td = 'style="padding:6px 10px"';
+  $("etbl").innerHTML = "<tr><th>Emp No.</th><th>Name</th><th>Login</th><th>Access</th></tr>" + emps.map(e => `<tr><td ${td}>${esc(e.id)}</td><td ${td} align="left">${esc(e.name)}</td><td ${td}><button data-a="login" data-e="${esc(e.id)}">${e.hasLogin ? "New login" : "Create login"}</button></td><td ${td}><button data-a="acc" data-e="${esc(e.id)}">${e.active !== false ? "ON (tap to switch off)" : "OFF (tap to switch on)"}</button></td></tr>`).join("");
+}
+function renderAll() { render(); renderSum(); renderEmps(); renderRules(); }
+
+$("tbl").addEventListener("click", async ev => {
+  const c = ev.target.closest("td.c"); if (!c) return;
+  if (!editOn || locks[c.dataset.d.slice(0, 7)]) return;
+  const e = c.dataset.e, date = c.dataset.d, old = data[e + "|" + date] || "", nw = ST[(ST.indexOf(old) + 1) % ST.length];
+  const emp = emps.find(x => x.id === e);
+  try {
+    await setDoc(doc(db, "attendance", e + "_" + date.slice(0, 7)), { d: { [date]: nw ? nw : deleteField() } }, { merge: true });
+    await addDoc(collection(db, "changes"), { by: auth.currentUser.email, at: serverTimestamp(), text: `${auth.currentUser.email}: ${e} ${emp ? emp.name : ""}, ${date}: ${old || "blank"} → ${nw || "blank"}` });
+  } catch (x) { alert("Could not save. Check your connection and admin access."); }
+});
+$("add").onclick = async () => {
+  const id = $("ne").value.trim(), name = $("nn").value.trim(); $("err2").textContent = "";
+  if (!/^[A-Za-z0-9-]+$/.test(id) || !name) { $("err2").textContent = "Enter an Emp No. (letters, digits, hyphen) and a name."; return; }
+  try {
+    await setDoc(doc(db, "employees", id), { id, name }, { merge: true });
+    await addDoc(collection(db, "changes"), { by: auth.currentUser.email, at: serverTimestamp(), text: `${auth.currentUser.email}: employee ${id} ${name} added/updated` });
+    $("ne").value = ""; $("nn").value = "";
+  } catch (x) { $("err2").textContent = "Could not save employee."; }
+};
+$("edit").onclick = () => { editOn = !editOn; ctl(); };
+$("lock").onclick = async () => {
+  const m = $("mon").value || "2026-12", lk = !!locks[m];
+  if (lk && !confirm("Unlock " + m + "? Entries can be changed again.")) return;
+  try {
+    await setDoc(doc(db, "locks", m), { locked: !lk });
+    await addDoc(collection(db, "changes"), { by: auth.currentUser.email, at: serverTimestamp(), text: `${auth.currentUser.email}: month ${m} ${lk ? "unlocked" : "locked"}` });
+    editOn = false;
+  } catch (x) { alert("Could not change the lock. Check your connection and admin access."); }
+};
+function tab(n) { editOn = false; [1,2,3,4].forEach(i => { $("v"+i).style.display = i === n ? "" : "none"; $("t"+i).className = i === n ? "on" : ""; }); renderAll(); }
+[1,2,3,4].forEach(i => $("t"+i).onclick = () => tab(i));
+$("mon").onchange = () => { editOn = false; if (curEmp) empYear(curEmp); renderAll(); }; $("semp").onchange = renderSum;
+
+function setRole(id) {
+  curEmp = id; const emp = !!id;
+  ["edit", "lock", "lst", "t3", "enote"].forEach(i => $(i).style.display = emp ? "none" : "");
+  document.querySelector(".log").style.display = emp ? "none" : "";
+  $("leaveBtn").style.display = emp ? "" : "none";
+  $("radmin").style.display = emp ? "none" : "";
+  $("eerr").textContent = "";
+}
+function startEmployee(id) {
+  unsubs.push(onSnapshot(doc(db, "employees", id), s => { emps = s.exists() ? [s.data()] : []; renderAll(); },
+    () => { $("eerr").textContent = "Your access is switched off or not set up. Please contact the admin."; }));
+  unsubs.push(() => { ySub.forEach(u => u()); ySub = []; yCur = null; });
+  empYear(id);
+}
+function empYear(id) {
+  const y = +($("mon").value || "2026-12").split("-")[0]; if (yCur === y) return; yCur = y;
+  ySub.forEach(u => u()); ySub = [];
+  for (let mo = 1; mo <= 12; mo++) {
+    const pre = `${y}-${p2(mo)}`;
+    ySub.push(onSnapshot(doc(db, "attendance", `${id}_${pre}`), s => {
+      for (const k in data) if (k.startsWith(id + "|" + pre)) delete data[k];
+      const m = s.exists() ? (s.data().d || {}) : {}; for (const k in m) data[id + "|" + k] = m[k];
+      renderAll();
+    }, () => {}));
+  }
+}
+function renderRules() {
+  [...$("lg").children].forEach(b => b.className = b.dataset.l === lang ? "on" : "");
+  $("rtxt").textContent = rules[lang] || "Company rules have not been published in this language yet.";
+  if (!curEmp) { const m = {re:"en", rg:"gu", rh:"hi"}; for (const k in m) if (document.activeElement !== $(k)) $(k).value = rules[m[k]] || ""; }
+}
+$("lg").onclick = e => { const b = e.target.closest("button"); if (b) { lang = b.dataset.l; renderRules(); } };
+$("rsave").onclick = async () => {
+  try {
+    await setDoc(doc(db, "settings", "rules"), { en: $("re").value, gu: $("rg").value, hi: $("rh").value, updated: serverTimestamp() });
+    await logc("company rules updated"); $("rerr").textContent = "Saved.";
+  } catch (x) { $("rerr").textContent = "Could not save."; }
+};
+$("etbl").addEventListener("click", async ev => {
+  const b = ev.target.closest("button"); if (!b) return;
+  const id = b.dataset.e, e = emps.find(x => x.id === id); $("err2").textContent = ""; $("codebox").textContent = "";
+  try {
+    if (b.dataset.a === "acc") {
+      const on = e.active !== false; if (on && !confirm("Switch OFF access for " + id + "?")) return;
+      await setDoc(doc(db, "employees", id), { active: !on }, { merge: true });
+      await logc(`access ${on ? "switched OFF" : "switched ON"} for ${id}`);
+    } else {
+      const code = genCode(), a2 = getAuth(second);
+      const cred = await createUserWithEmailAndPassword(a2, id.toLowerCase() + EMP_DOMAIN, code);
+      await signOut(a2);
+      await setDoc(doc(db, "users", cred.user.uid), { empId: id, role: "employee" });
+      await setDoc(doc(db, "employees", id), { hasLogin: true }, { merge: true });
+      await logc("login created for " + id);
+      $("codebox").textContent = `Login created. Emp No.: ${id}   Code: ${code}   (shown only once, write it down)`;
+    }
+  } catch (x) {
+    $("err2").textContent = x.code === "auth/email-already-in-use"
+      ? "A login already exists for this Emp No. To issue a new code, delete that user in Firebase Console > Authentication, then press the button again."
+      : "Could not complete the action. Check your connection.";
+  }
+});
+</script>
+</body>
+</html>
